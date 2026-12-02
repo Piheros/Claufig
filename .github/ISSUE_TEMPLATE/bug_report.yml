@@ -1,0 +1,36 @@
+name: Bug report
+description: A run fails, or the screens in Figma are wrong.
+labels: [bug]
+body:
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Mode
+      options: [Visual, Native]
+    validations:
+      required: true
+  - type: dropdown
+    id: ds
+    attributes:
+      label: Design system source
+      options: [Figma file, Documentation URL]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: Your screen spec, what you expected, and what you got. Remove any confidential data, tokens or file keys.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: The relevant lines from the log panel or the terminal running `npm run dev`.
+      render: text
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      description: OS, Node.js version, Claude Code version (`claude --version`), Figma plan.

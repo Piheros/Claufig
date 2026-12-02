@@ -242,7 +242,7 @@ ${generateSpecs ? '- Write specifications.md based on SPEC_TEMPLATE.md, then run
             '/bin',
             process.env.PATH || '',
           ].join(':'),
-        },
+        } as unknown as NodeJS.ProcessEnv,
         shell: false,
         stdio: ['ignore', 'pipe', 'pipe'],
       })
