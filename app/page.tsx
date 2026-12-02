@@ -155,13 +155,13 @@ export default function Home() {
 
   function addSpec() {
     const id = `page${pageCounter++}`
-    setSpecs(p => [...p, { id, label: `Screen ${p.length + 1}`, spec: '' }])
+    setSpecs(p => [...p, { id, label: `Screen ${p.length + 1}`, spec: '', variations: 1 }])
   }
   function removeSpec(id: string) {
     if (specs.length <= 1) return
     setSpecs(p => p.filter(s => s.id !== id))
   }
-  function updateSpec(id: string, field: 'label' | 'spec', val: string) {
+  function updateSpec(id: string, field: 'label' | 'spec' | 'variations', val: string | number) {
     setSpecs(p => p.map(s => s.id === id ? { ...s, [field]: val } : s))
   }
 
